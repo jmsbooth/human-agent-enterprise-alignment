@@ -6,7 +6,7 @@ EXPERIMENT_OUTPUT ?= $(BUILD_DIR)/mismatch-exploration.json
 GHOSTSCRIPT ?= gs
 PUBLISHED_PDF ?= paper/cross-layer-alignment.pdf
 
-.PHONY: check test experiment paper all publish-pdf
+.PHONY: check test experiment paper all publish-pdf version-check
 
 test:
 	$(PYTHON) -m unittest discover -s tests -v
@@ -15,11 +15,14 @@ experiment:
 	mkdir -p $(BUILD_DIR)
 	$(PYTHON) -m experimental.mismatch_exploration --output $(EXPERIMENT_OUTPUT)
 
-check: manuscript test experiment
+check: manuscript version-check test experiment
 
 .PHONY: manuscript
 manuscript:
 	$(PYTHON) scripts/check_manuscript.py
+
+version-check:
+	$(PYTHON) scripts/check_version.py
 
 paper:
 	mkdir -p $(BUILD_DIR)/paper
