@@ -2,6 +2,10 @@
 
 **[Read the full paper (PDF)](paper/cross-layer-alignment.pdf)** | [Download PDF](https://raw.githubusercontent.com/jmsbooth/human-agent-enterprise-alignment/main/paper/cross-layer-alignment.pdf) | [LaTeX source](paper/main.tex)
 
+**Stable research edition:** [v1.0.0](https://github.com/jmsbooth/human-agent-enterprise-alignment/releases/tag/v1.0.0) | [Version history](CHANGELOG.md) | [Release policy](RELEASE_POLICY.md) | [Citation metadata](CITATION.cff)
+
+The Git tag and GitHub Release identify a fixed paper and research-artifact edition; the manuscript PDF intentionally contains no repository SemVer number. The 29-page architectural expansion in [PR #3](https://github.com/jmsbooth/human-agent-enterprise-alignment/pull/3) is a proposed **v1.1.0** update, not part of the current stable edition.
+
 This repository accompanies a conceptual synthesis and perspective paper on how enterprise meaning, actor responsibility, process behavior, strategic intent, architecture, and governance constraints interact around delegated agent actions.
 
 > Status: structured interdisciplinary conceptual synthesis with exploratory mismatch tooling. This repository does not present a validated mathematical model, universal alignment score, synthetic research result, or production safety assessment.
@@ -28,6 +32,10 @@ Governance is treated as a cross-cutting constraint plane covering identity, per
 | Path | Purpose |
 | --- | --- |
 | paper/cross-layer-alignment.pdf | The published, reader-ready PDF of the manuscript (21 pages). |
+| VERSION | Current stable research-edition version in SemVer 2.0.0. |
+| CHANGELOG.md | Release notes, historical commits, and changes proposed for the next edition. |
+| RELEASE_POLICY.md | Version compatibility contract, change classification, and publication process. |
+| CITATION.cff | Versioned citation metadata, kept outside the manuscript PDF. |
 | paper/main.tex | The manuscript, including the synthesis method, related work, framework, mismatch catalog, propositions, optional DTO substrate, and research agenda. |
 | experimental/mismatch_exploration.py | Standard-library exploratory catalog of cross-layer mismatch cases. It is not a validator, score, statistical model, or source of empirical evidence. |
 | tests/test_mismatch_exploration.py | Regression tests for catalog coverage, status distinctions, validation, filtering, and JSON serialization. |
