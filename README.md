@@ -36,6 +36,7 @@ Governance is treated as a cross-cutting constraint plane covering identity, per
 | CHANGELOG.md | Release notes, historical commits, and changes proposed for the next edition. |
 | RELEASE_POLICY.md | Version compatibility contract, change classification, and publication process. |
 | CITATION.cff | Versioned citation metadata, kept outside the manuscript PDF. |
+| research/version-history-audit.md | Audited pre-release commits, squash-merged PRs, and the still-unmerged 1.1.0 candidate. |
 | paper/main.tex | The manuscript, including the synthesis method, related work, framework, mismatch catalog, propositions, optional DTO substrate, and research agenda. |
 | experimental/mismatch_exploration.py | Standard-library exploratory catalog of cross-layer mismatch cases. It is not a validator, score, statistical model, or source of empirical evidence. |
 | tests/test_mismatch_exploration.py | Regression tests for catalog coverage, status distinctions, validation, filtering, and JSON serialization. |
