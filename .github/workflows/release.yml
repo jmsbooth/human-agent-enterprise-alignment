@@ -1,0 +1,112 @@
+name: Research edition validation and release
+
+on:
+  pull_request:
+    paths:
+      - VERSION
+      - CHANGELOG.md
+      - CITATION.cff
+      - RELEASE_POLICY.md
+      - README.md
+      - Makefile
+      - scripts/check_version.py
+      - paper/**
+      - experimental/**
+      - tests/**
+      - .github/workflows/release.yml
+  push:
+    branches:
+      - main
+    paths:
+      - VERSION
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Validate edition and manuscript metadata
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reconcile release metadata and source checks
+        run: |
+          set -euo pipefail
+          make check
+      - name: Require a new edition for substantive paper and tooling changes
+        if: github.event_name == 'pull_request'
+        run: |
+          set -euo pipefail
+          git fetch origin "$GITHUB_BASE_REF" --depth=1
+          if git diff --name-only "origin/$GITHUB_BASE_REF...HEAD" | grep -Eq '^(paper/main\.tex|paper/cross-layer-alignment\.pdf|experimental/|tests/)'; then
+            base_version="$(git show "origin/$GITHUB_BASE_REF:VERSION" 2>/dev/null || true)"
+            candidate_version="$(cat VERSION)"
+            if [ "$base_version" = "$candidate_version" ]; then
+              echo "::error::A changed manuscript, reader PDF, or research-tooling contract requires an updated VERSION and changelog."
+              exit 1
+            fi
+          fi
+
+  release:
+    name: Publish immutable GitHub edition
+    if: github.event_name != 'pull_request'
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Publish versioned PDF, source, and changelog
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version="$(tr -d '\r\n' < VERSION)"
+          tag="v$version"
+          sha="$(git rev-parse HEAD)"
+          if git show-ref --verify --quiet "refs/tags/$tag"; then
+            tagged_sha="$(git rev-list -n 1 "$tag")"
+            if [ "$tagged_sha" != "$sha" ]; then
+              echo "::error::Existing immutable tag points to $tagged_sha, not $sha."
+              exit 1
+            fi
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git tag -a "$tag" -m "Research edition $tag"
+            git push origin "refs/tags/$tag"
+          fi
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release $tag already exists at the same commit; leaving it unchanged."
+            exit 0
+          fi
+          awk -v v="$version" '
+            $0 == "## [" v "]" { capture=1; next }
+            capture && /^## \[/ { exit }
+            capture { print }
+          ' CHANGELOG.md > release-notes.md
+          if [ ! -s release-notes.md ]; then
+            echo "::error::Release notes not found in CHANGELOG.md for $version."
+            exit 1
+          fi
+          if [[ "$version" == *-* ]]; then
+            gh release create "$tag" \
+              "paper/cross-layer-alignment.pdf#cross-layer-alignment.pdf" \
+              "paper/main.tex#main.tex" \
+              --verify-tag --title "Cross-Layer Alignment in the Human-Agent Enterprise ($tag)" \
+              --notes-file release-notes.md --prerelease
+          else
+            gh release create "$tag" \
+              "paper/cross-layer-alignment.pdf#cross-layer-alignment.pdf" \
+              "paper/main.tex#main.tex" \
+              --verify-tag --title "Cross-Layer Alignment in the Human-Agent Enterprise ($tag)" \
+              --notes-file release-notes.md --latest
+          fi
