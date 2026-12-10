@@ -97,6 +97,12 @@ jobs:
             echo "::error::Release notes not found in CHANGELOG.md for $version."
             exit 1
           fi
+          {
+            printf '\n### Artifact provenance\n\n'
+            printf -- '- Release commit: `%s`\n' "$sha"
+            printf -- '- PDF SHA-256: `%s`\n' "$(sha256sum paper/cross-layer-alignment.pdf | cut -d ' ' -f 1)"
+            printf -- '- Reader PDF path: `paper/cross-layer-alignment.pdf`\n'
+          } >> release-notes.md
           if [[ "$version" == *-* ]]; then
             gh release create "$tag" \
               "paper/cross-layer-alignment.pdf#cross-layer-alignment.pdf" \
