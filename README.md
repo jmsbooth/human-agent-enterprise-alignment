@@ -12,7 +12,7 @@ The October 2026 manuscript revision extends the original conceptual framework w
 
 **Paper 1 research plan:** [Enterprise-Contextual Zero Trust for Dynamic Agent Systems](research/paper-1-execution-spec.md). This separate technical study will investigate multi-level task-scoped grants, revocation under rapid contextual change, information-transfer controls, and reproducible security and scalability evaluation. No Paper 1 implementation results are claimed in Paper 0.
 
-**Finalization state:** Paper 0 is a revised manuscript for author review; its intellectual claims remain conceptual. See [finalization acceptance and open checks](research/paper-0-finalization.md).
+**Finalization state:** Paper 0 is a revised manuscript for author review; its intellectual claims remain conceptual. See [finalization acceptance and open checks](research/paper-0-finalization.md), the [December 2026 novelty audit](research/december-2026-novelty-audit.md), and the [independent scholarly review protocol](research/independent-review-protocol.md). The December audit proposes changes not yet incorporated in the manuscript or PDF.
 
 ## Research position
 
@@ -35,7 +35,7 @@ Governance is treated as a cross-cutting constraint plane covering identity, per
 
 | Path | Purpose |
 | --- | --- |
-| paper/cross-layer-alignment.pdf | The published, reader-ready PDF of the manuscript (21 pages). |
+| paper/cross-layer-alignment.pdf | The reader-ready October 2026 candidate PDF (29 pages); pending author and independent scholarly review. |
 | paper/main.tex | The manuscript, including the synthesis method, related work, framework, mismatch catalog, propositions, optional DTO substrate, and research agenda. |
 | experimental/mismatch_exploration.py | Standard-library exploratory catalog of cross-layer mismatch cases. It is not a validator, score, statistical model, or source of empirical evidence. |
 | tests/test_mismatch_exploration.py | Regression tests for catalog coverage, status distinctions, validation, filtering, and JSON serialization. |
